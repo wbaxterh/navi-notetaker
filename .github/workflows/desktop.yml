@@ -1,0 +1,62 @@
+name: Desktop
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    name: ${{ matrix.platform }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            platform: windows
+            bundle: nsis
+          - os: macos-latest
+            platform: macos
+            bundle: dmg
+          - os: ubuntu-24.04
+            platform: linux
+            bundle: deb
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: dtolnay/rust-toolchain@stable
+      - if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libportaudio2 libxdo-dev
+      - run: python -m pip install -r requirements.txt pyinstaller
+      - run: python -m unittest -v test_bridge
+      - run: npm ci
+      - if: runner.os == 'Windows'
+        run: npm run build:webview
+      - if: runner.os == 'Linux'
+        run: |
+          npx playwright install --with-deps chromium webkit
+          NAVI_TEST_PYTHON=python npm test
+      - run: npm run engine
+      - name: Check engine startup
+        shell: bash
+        run: |
+          printf '{"op":"init"}\n{"op":"quit"}\n' | src-tauri/engine/navi-engine/navi-engine | python -c 'import json,sys; assert json.load(sys.stdin)["data"]["platform"] == sys.platform'
+      - run: npm run package -- --bundles ${{ matrix.bundle }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: navi-${{ matrix.os }}
+          path: |
+            src-tauri/target/release/bundle/**/*.exe
+            src-tauri/target/release/bundle/**/*.deb
+            src-tauri/target/release/bundle/**/*.dmg
+          if-no-files-found: error

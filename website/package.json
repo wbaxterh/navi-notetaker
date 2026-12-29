@@ -1,0 +1,50 @@
+{
+  "name": "navi-docs",
+  "version": "0.0.0",
+  "private": true,
+  "workspaces": ["compat/domutils"],
+  "scripts": {
+    "start": "docusaurus start",
+    "build": "docusaurus build",
+    "serve": "docusaurus serve",
+    "check": "pokedocs check"
+  },
+  "dependencies": {
+    "@docusaurus/core": "3.10.2",
+    "@mdx-js/react": "^3.0.0",
+    "@pokedocs/preset": "0.4.0",
+    "clsx": "^2.0.0",
+    "prism-react-renderer": "^2.3.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@docusaurus/module-type-aliases": "3.10.2",
+    "@docusaurus/types": "3.10.2",
+    "pokedocs": "0.3.0"
+  },
+  "browserslist": {
+    "production": [">0.5%", "not dead", "not op_mini all"],
+    "development": [
+      "last 3 chrome version",
+      "last 3 firefox version",
+      "last 5 safari version"
+    ]
+  },
+  "engines": {
+    "node": ">=22.14"
+  },
+  "overrides": {
+    "tinypool": "2.2.0",
+    "websocket-driver": "0.8.3",
+    "serialize-javascript": "7.1.7",
+    "uuid@8": "11.1.1",
+    "css-select": { "domutils": "4.1.2-tide.1" },
+    "cheerio-select": { "domutils": "4.1.2-tide.1" },
+    "cheerio": { "domutils": "4.1.2-tide.1" },
+    "htmlparser2": { "domutils": "4.1.2-tide.1" },
+    "parse5": "8.1.1",
+    "css-what": "8.1.0",
+    "katex": "0.19.4"
+  }
+}
