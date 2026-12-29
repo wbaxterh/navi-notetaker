@@ -52,7 +52,7 @@ jobs:
         run: |
           printf '{"op":"init"}\n{"op":"quit"}\n' | src-tauri/engine/navi-engine/navi-engine | python -c 'import json,sys; assert json.load(sys.stdin)["data"]["platform"] == sys.platform'
       - run: npm run package -- --bundles ${{ matrix.bundle }}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: navi-${{ matrix.os }}
           path: |
