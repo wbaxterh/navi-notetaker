@@ -1,7 +1,7 @@
 PyAudioWPatch>=0.2.12.6,<0.3; sys_platform == "win32"
 sounddevice>=0.5.2,<1; sys_platform != "win32"
 faster-whisper>=1.1,<2
-av==14.2.0
+av==19.1.0
 numpy>=1.26,<3
 Pillow>=11.3,<13
 pywebview>=6.2,<7; sys_platform == "win32"
